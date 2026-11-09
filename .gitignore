@@ -219,13 +219,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-data/
-frames/
-checkpoints/
-wandb/
-logs/
-*.pt
-*.pth
 # project
 data/
 frames/
