@@ -39,6 +39,7 @@ parser.add_argument("--workers", type=int, default=8)
 parser.add_argument("--freeze_backbone", action="store_true")
 parser.add_argument("--overfit", action="store_true")  # check on 50 training clips
 parser.add_argument("--no_wandb", action="store_true")
+parser.add_argument("--tag", default="")
 args = parser.parse_args()
 
 
@@ -54,7 +55,7 @@ else:
     fold = -1
     run_tag = split_name
 
-run_id = f"{args.model}_{run_tag}_s{args.seed}"  # gru_patient_f0_s0
+run_id = f"{args.model}_{run_tag}_s{args.seed}" + (f"_{args.tag}" if args.tag else "") + ("_overfit" if args.overfit else "")
 if args.overfit:
     run_id += "_overfit"
 
