@@ -30,7 +30,7 @@ parser.add_argument("--seed", type=int, default=0)
 parser.add_argument("--data_root", default="/l/users/rozalina.alkeyeva/slam_data")
 parser.add_argument("--ckpt_dir", default=f"/l/users/{os.environ.get('USER')}/slam_runs")
 parser.add_argument("--T", type=int, default=8)  # frames per clip  
-parser.add_argument("--epochs", type=int, default=20)
+parser.add_argument("--epochs", type=int, default=15)  # chosen from the pilot (best epochs 3-13)
 parser.add_argument("--batch_size", type=int, default=16)
 parser.add_argument("--lr_backbone", type=float, default=1e-4)
 parser.add_argument("--lr_head", type=float, default=1e-3)
