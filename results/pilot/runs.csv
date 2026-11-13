@@ -1,0 +1,5 @@
+run_id,model,split,fold,seed,best_epoch,val_macro_f1,test_macro_f1,test_acc,minutes
+single_frame_patient_f0_s0,single_frame,patient,0,0,14,0.5293,0.5748,0.7287,1.2
+mean_pool_patient_f0_s0,mean_pool,patient,0,0,4,0.5993,0.5422,0.6747,6.1
+gru_patient_f0_s0,gru,patient,0,0,6,0.629,0.612,0.7145,6.2
+gru_shuffled_patient_f0_s0,gru_shuffled,patient,0,0,9,0.7259,0.5919,0.7188,6.2
