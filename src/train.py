@@ -30,7 +30,7 @@ parser.add_argument("--seed", type=int, default=0)
 parser.add_argument("--data_root", default="/l/users/rozalina.alkeyeva/slam_data")
 parser.add_argument("--ckpt_dir", default=f"/l/users/{os.environ.get('USER')}/slam_runs")
 parser.add_argument("--T", type=int, default=8)  # frames per clip  
-parser.add_argument("--epochs", type=int, default=20)
+parser.add_argument("--epochs", type=int, default=15)  # chosen from the pilot (best epochs 3-13)
 parser.add_argument("--batch_size", type=int, default=16)
 parser.add_argument("--lr_backbone", type=float, default=1e-4)
 parser.add_argument("--lr_head", type=float, default=1e-3)
@@ -39,6 +39,7 @@ parser.add_argument("--workers", type=int, default=8)
 parser.add_argument("--freeze_backbone", action="store_true")
 parser.add_argument("--overfit", action="store_true")  # check on 50 training clips
 parser.add_argument("--no_wandb", action="store_true")
+parser.add_argument("--tag", default="")
 args = parser.parse_args()
 
 
@@ -54,7 +55,7 @@ else:
     fold = -1
     run_tag = split_name
 
-run_id = f"{args.model}_{run_tag}_s{args.seed}"  # gru_patient_f0_s0
+run_id = f"{args.model}_{run_tag}_s{args.seed}" + (f"_{args.tag}" if args.tag else "") + ("_overfit" if args.overfit else "")
 if args.overfit:
     run_id += "_overfit"
 

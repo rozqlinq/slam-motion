@@ -1,0 +1,9 @@
+run_id,model,split,fold,seed,best_epoch,val_macro_f1,test_macro_f1,test_acc,minutes
+single_frame_patient_f0_s0_lr1e-4,single_frame,patient,0,0,10,0.4946,0.5564,0.7031,0.9
+mean_pool_patient_f0_s0_lr1e-4,mean_pool,patient,0,0,4,0.6303,0.5912,0.7131,4.5
+gru_patient_f0_s0_lr1e-4,gru,patient,0,0,13,0.6219,0.6242,0.7457,4.7
+single_frame_patient_f0_s0_lr3e-5,single_frame,patient,0,0,7,0.53,0.5576,0.669,0.9
+gru_shuffled_patient_f0_s0_lr1e-4,gru_shuffled,patient,0,0,10,0.6331,0.5803,0.7017,4.6
+mean_pool_patient_f0_s0_lr3e-5,mean_pool,patient,0,0,8,0.5639,0.5682,0.7159,4.5
+gru_patient_f0_s0_lr3e-5,gru,patient,0,0,4,0.6013,0.5779,0.6889,4.6
+gru_shuffled_patient_f0_s0_lr3e-5,gru_shuffled,patient,0,0,3,0.5923,0.6087,0.7287,4.5
