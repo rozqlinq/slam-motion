@@ -1,0 +1,33 @@
+comparison,metric,mean_fold_diff,folds_positive,pooled_diff,ci_low,ci_high,verdict
+mean_pool - single_frame,macro_f1,0.025,5/5,0.029,0.011,0.048,better
+mean_pool - single_frame,AbdominalEntry,0.011,3/5,0.011,-0.027,0.047,no clear difference
+mean_pool - single_frame,UseClipper,0.044,4/5,0.046,0.022,0.073,better
+mean_pool - single_frame,HookCut,0.022,3/5,0.023,0.003,0.043,no clear difference
+mean_pool - single_frame,Needle,0.038,4/5,0.033,0.003,0.077,better
+mean_pool - single_frame,PanoView,-0.021,1/5,0.002,-0.082,0.102,no clear difference
+mean_pool - single_frame,LocPanoView,0.035,3/5,0.048,-0.027,0.13,no clear difference
+mean_pool - single_frame,Suction,0.044,5/5,0.041,0.023,0.06,better
+gru - mean_pool,macro_f1,0.0,3/5,-0.002,-0.032,0.025,no clear difference
+gru - mean_pool,AbdominalEntry,-0.01,2/5,0.002,-0.035,0.046,no clear difference
+gru - mean_pool,UseClipper,0.005,3/5,0.003,-0.019,0.026,no clear difference
+gru - mean_pool,HookCut,0.014,3/5,0.013,0.001,0.027,no clear difference
+gru - mean_pool,Needle,-0.016,1/5,-0.019,-0.057,0.012,no clear difference
+gru - mean_pool,PanoView,0.026,2/5,0.009,-0.029,0.048,no clear difference
+gru - mean_pool,LocPanoView,-0.035,3/5,-0.044,-0.193,0.091,no clear difference
+gru - mean_pool,Suction,0.017,4/5,0.02,-0.004,0.048,no clear difference
+gru - gru_shuffled,macro_f1,0.005,3/5,0.008,-0.011,0.029,no clear difference
+gru - gru_shuffled,AbdominalEntry,-0.004,2/5,0.005,-0.031,0.045,no clear difference
+gru - gru_shuffled,UseClipper,0.004,3/5,0.005,-0.038,0.047,no clear difference
+gru - gru_shuffled,HookCut,0.013,4/5,0.012,-0.0,0.023,no clear difference
+gru - gru_shuffled,Needle,-0.025,3/5,-0.021,-0.071,0.017,no clear difference
+gru - gru_shuffled,PanoView,0.036,4/5,0.03,-0.007,0.071,no clear difference
+gru - gru_shuffled,LocPanoView,-0.016,1/5,-0.005,-0.044,0.055,no clear difference
+gru - gru_shuffled,Suction,0.03,4/5,0.03,0.002,0.059,better
+gru - single_frame,macro_f1,0.025,3/5,0.027,0.003,0.052,no clear difference
+gru - single_frame,AbdominalEntry,0.001,3/5,0.013,-0.027,0.049,no clear difference
+gru - single_frame,UseClipper,0.05,5/5,0.049,0.025,0.074,better
+gru - single_frame,HookCut,0.036,5/5,0.036,0.021,0.054,better
+gru - single_frame,Needle,0.022,4/5,0.013,-0.017,0.055,no clear difference
+gru - single_frame,PanoView,0.005,2/5,0.012,-0.086,0.112,no clear difference
+gru - single_frame,LocPanoView,0.0,3/5,0.004,-0.07,0.089,no clear difference
+gru - single_frame,Suction,0.061,5/5,0.061,0.035,0.089,better
