@@ -1,0 +1,11 @@
+,,macro_f1,macro_f1,acc,acc
+,,mean,std,mean,std
+single_frame,official,0.939,0.006,0.954,0.004
+single_frame,video,0.566,0.042,0.621,0.03
+single_frame,patient,0.554,0.046,0.666,0.049
+mean_pool,official,0.964,0.008,0.972,0.006
+mean_pool,video,0.596,0.077,0.648,0.072
+mean_pool,patient,0.578,0.04,0.697,0.032
+gru,official,0.972,0.005,0.981,0.003
+gru,video,0.614,0.05,0.65,0.019
+gru,patient,0.579,0.027,0.702,0.036
