@@ -1,0 +1,11 @@
+model,condition,pooled_change,ci_low,ci_high
+gru,reversed,0.002,-0.003,0.008
+gru,shuffled,0.001,-0.002,0.004
+gru,repeated,-0.025,-0.032,-0.016
+gru_shuffled,reversed,0.003,0.001,0.007
+gru_shuffled,shuffled,0.004,0.002,0.006
+gru_shuffled,repeated,-0.029,-0.035,-0.022
+mean_pool,reversed,0.0,0.0,0.0
+mean_pool,shuffled,0.0,-0.0,0.0
+mean_pool,repeated,-0.027,-0.036,-0.018
+gru minus gru_shuffled,shuffled,-0.003,-0.006,0.001
