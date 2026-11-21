@@ -1,0 +1,8 @@
+,gru,gru_shuffled,mean_pool
+AbdominalEntry,0.001,0.006,0.0
+UseClipper,0.001,0.003,0.0
+HookCut,0.001,0.001,-0.0
+Needle,0.003,0.002,0.0
+PanoView,0.002,0.009,0.0
+LocPanoView,-0.002,-0.001,0.0
+Suction,-0.003,0.003,0.0
