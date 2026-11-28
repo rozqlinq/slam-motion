@@ -28,6 +28,7 @@ parser.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
 parser.add_argument("--ckpt_dir", default="/l/users/rozalina.alkeyeva/slam_runs")   
 parser.add_argument("--data_root", default="/l/users/rozalina.alkeyeva/slam_data")
 parser.add_argument("--out_dir", default="results/probes")
+parser.add_argument("--split", default=None)  # one fixed split, e.g. splits/holdout474.json (default: the 5 CV folds)
 parser.add_argument("--workers", type=int, default=8)
 args = parser.parse_args()
 
@@ -53,8 +54,8 @@ def predict(model, loader):
     return torch.cat(all_preds).numpy(), torch.cat(all_labels).numpy(), all_ids
 
 
-def probe_checkpoint(model_name, fold, seed):
-    run_id = f"{model_name}_patient_f{fold}_s{seed}"
+def probe_checkpoint(model_name, split_file, tag, fold, seed):
+    run_id = f"{model_name}_{tag}_s{seed}"
     out_file = out_dir / f"{run_id}.csv"
     ckpt = Path(args.ckpt_dir) / run_id / "best.pt"
 
@@ -79,7 +80,7 @@ def probe_checkpoint(model_name, fold, seed):
     model.to(device)
     model.eval()  # no dropout, and shuffled GRU doesn't shuffle by itself
 
-    test_ids = load_split(f"splits/patient_cv/fold{fold}.json", "test")
+    test_ids = load_split(split_file, "test")
 
     tables = []
 
@@ -94,7 +95,7 @@ def probe_checkpoint(model_name, fold, seed):
         tables.append(pd.DataFrame({
             "run_id": run_id,
             "model": model_name,
-            "split": "patient",
+            "split": "patient" if fold >= 0 else tag,
             "fold": fold,
             "seed": seed,
             "condition": condition,
@@ -131,7 +132,13 @@ def probe_checkpoint(model_name, fold, seed):
               f"of {len(both)} clips (expect ~100%)")
 
 
+# (split file, name in run_id, fold): the 5 patient CV folds, or one fixed split given with --split
+if args.split:
+    jobs = [(args.split, Path(args.split).stem, -1)]
+else:
+    jobs = [(f"splits/patient_cv/fold{fold}.json", f"patient_f{fold}", fold) for fold in args.folds]
+
 for model_name in args.models:
-    for fold in args.folds:
+    for split_file, tag, fold in jobs:
         for seed in args.seeds:
-            probe_checkpoint(model_name, fold, seed)
+            probe_checkpoint(model_name, split_file, tag, fold, seed)
