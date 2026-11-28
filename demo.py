@@ -52,7 +52,7 @@ for clip_id, r in results.items():
 print(f"\n{correct}/{len(results)} clips correct. Shuffling frames changes prediction for "
       f"{sum(int(r['ordered'].argmax() != r['shuffled'].argmax()) for r in results.values())} clips.")
 
-fig, axes = plt.subplots(len(results), 8, figsize=(10, 1.4 * len(results)))
+fig, axes = plt.subplots(len(results), 8, figsize=(10, 1.55 * len(results)))
 mean, std = torch.tensor(mean).view(3, 1, 1), torch.tensor(std).view(3, 1, 1)
 for row, (clip_id, r) in enumerate(results.items()):
     for t in range(8):
@@ -60,8 +60,9 @@ for row, (clip_id, r) in enumerate(results.items()):
         axes[row, t].imshow(image)
         axes[row, t].axis("off")
     pred = r["ordered"].argmax()
-    axes[row, 0].set_title(f"true: {classes[r['label']]}  |  predicted: {classes[pred]} ({r['ordered'].max():.2f})",
-                           loc="left", fontsize=8, color="green" if pred == r["label"] else "red")
-fig.tight_layout()
+    axes[row, 0].text(0, 1.06, f"true: {classes[r['label']]}  |  predicted: {classes[pred]} ({r['ordered'].max():.2f})",
+                      transform=axes[row, 0].transAxes, fontsize=9, va="bottom",
+                      color="green" if pred == r["label"] else "red")
+fig.subplots_adjust(left=0.01, right=0.99, top=0.97, bottom=0.01, wspace=0.04, hspace=0.3)
 fig.savefig("demo_output.png", dpi=120)
 print("saved demo_output.png")
