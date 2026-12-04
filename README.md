@@ -156,3 +156,7 @@ python -m analysis.make_figures        # results/figures/
   `demo_data/` contains frames of 7 clips from this dataset for demonstration only.
 - **Pretrained weights:** ImageNet ResNet-18 from torchvision (He et al., CVPR 2016).
 - **Existing code:** none. The authors' dataset code (github.com/yezizi1022/SLAM-Vivit_Cls) was not used.
+
+## Use of AI tools
+
+AI assistants were used as a supporting resource. They helped us clarify concepts, discuss methodological choices and evaluation metrics, interpret errors and suggest fixes. All code was implemented, run, tested and edited by the team, and every result in this repository comes from our own experiments. The research question, design decisions, experiments and interpretation of results are our own. AI suggestions were checked before being used.
